@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Google Play build only (merged over src/main/AndroidManifest.xml).
+    Removes permissions that Play restricts and Ferry can do without:
+    - USE_FULL_SCREEN_INTENT: Play allows it only for calling / alarm apps. Offers arrive as heads-up notifications.
+    - QUERY_ALL_PACKAGES: the Apps tab lists launchable apps only (the <queries> entry below).
+    - REQUEST_IGNORE_BATTERY_OPTIMIZATIONS: the battery button opens the system settings page instead.
+-->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <uses-permission android:name="android.permission.USE_FULL_SCREEN_INTENT" tools:node="remove" />
+    <uses-permission
+        android:name="android.permission.QUERY_ALL_PACKAGES"
+        tools:ignore="QueryAllPackagesPermission"
+        tools:node="remove" />
+    <uses-permission android:name="android.permission.REQUEST_IGNORE_BATTERY_OPTIMIZATIONS" tools:node="remove" />
+
+    <!-- Apps tab (Send picker): apps with a launcher icon are visible without QUERY_ALL_PACKAGES. -->
+    <queries>
+        <intent>
+            <action android:name="android.intent.action.MAIN" />
+            <category android:name="android.intent.category.LAUNCHER" />
+        </intent>
+    </queries>
+</manifest>

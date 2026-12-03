@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://ferry-urraf.vercel.app/sitemap.xml

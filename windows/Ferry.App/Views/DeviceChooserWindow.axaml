@@ -1,0 +1,110 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:vm="using:Ferry.App.ViewModels"
+        xmlns:v="using:Ferry.App.Views"
+        x:Class="Ferry.App.Views.DeviceChooserWindow"
+        x:DataType="vm:AppModel"
+        Title="Send with Ferry"
+        Icon="/Assets/ferry.ico"
+        Width="560" Height="480" MinWidth="400" MinHeight="360"
+        WindowStartupLocation="CenterScreen">
+  <Grid RowDefinitions="Auto,Auto,*,Auto" Margin="18,16,18,14">
+    <Grid ColumnDefinitions="Auto,*,Auto">
+      <Border Width="40" Height="40" CornerRadius="10" Background="{StaticResource FerryAccentGradient}" VerticalAlignment="Center">
+        <PathIcon x:Name="ContentIcon" Data="{StaticResource IconFile}" Width="20" Height="20" Foreground="White" />
+      </Border>
+      <StackPanel Grid.Column="1" Margin="12,0" VerticalAlignment="Center" Spacing="1">
+        <TextBlock x:Name="Heading" Text="Send to…" FontSize="16" FontWeight="SemiBold" TextTrimming="CharacterEllipsis" />
+        <TextBlock x:Name="SubHeading" Text="Choose one or more devices" Classes="caption" TextTrimming="CharacterEllipsis" />
+      </StackPanel>
+      <StackPanel Grid.Column="2" Orientation="Horizontal" Spacing="6" VerticalAlignment="Center">
+        <StackPanel Orientation="Horizontal" Spacing="6" IsVisible="{Binding Scanning}" VerticalAlignment="Center">
+          <ProgressBar IsIndeterminate="True" Width="36" MinWidth="36" Height="4" />
+          <TextBlock Text="Scanning…" Classes="caption" />
+        </StackPanel>
+        <Button Classes="icon" Click="OnRefresh" ToolTip.Tip="Refresh">
+          <PathIcon Data="{StaticResource IconRefresh}" Width="16" Height="16" />
+        </Button>
+      </StackPanel>
+    </Grid>
+
+    <Border Grid.Row="1" Margin="0,12,0,0" IsVisible="{Binding !NetworkAvailable}" Background="{DynamicResource FerryBannerBg}"
+            CornerRadius="8" Padding="10,8">
+      <TextBlock TextWrapping="Wrap" Foreground="{DynamicResource FerryBannerText}" FontSize="12"
+                 Text="Not connected to Wi-Fi — connect both devices to the same Wi-Fi, or turn on a hotspot on one device and join it from the other." />
+    </Border>
+
+    <Panel Grid.Row="2" Margin="0,12,0,0">
+      <ListBox x:Name="DeviceList" ItemsSource="{Binding Devices}" SelectionMode="Multiple,Toggle" Background="Transparent"
+               ScrollViewer.HorizontalScrollBarVisibility="Disabled">
+        <ListBox.ItemsPanel>
+          <ItemsPanelTemplate>
+            <WrapPanel Orientation="Horizontal" />
+          </ItemsPanelTemplate>
+        </ListBox.ItemsPanel>
+        <ListBox.ItemTemplate>
+          <DataTemplate x:DataType="vm:DeviceItem">
+            <Grid Width="146" Height="128">
+              <StackPanel Spacing="6" Margin="6,12,6,6">
+                <Border Width="52" Height="52" CornerRadius="26" HorizontalAlignment="Center"
+                        Background="{Binding Platform, Converter={x:Static v:Converters.PlatformBrush}}">
+                  <PathIcon Data="{Binding Platform, Converter={x:Static v:Converters.PlatformIcon}}" Width="25" Height="25"
+                            Foreground="White" />
+                </Border>
+                <TextBlock Text="{Binding Name}" TextWrapping="Wrap" MaxLines="2" TextTrimming="CharacterEllipsis"
+                           TextAlignment="Center" FontWeight="SemiBold" HorizontalAlignment="Center" />
+                <TextBlock Text="{Binding Subtitle}" Classes="caption" TextAlignment="Center" HorizontalAlignment="Center" />
+              </StackPanel>
+              <Border x:Name="Check" Width="22" Height="22" CornerRadius="11" Background="{StaticResource FerryAccent}"
+                      HorizontalAlignment="Right" VerticalAlignment="Top" Margin="0,6,8,0" IsVisible="False">
+                <PathIcon Data="{StaticResource IconCheck}" Width="14" Height="14" Foreground="White" />
+              </Border>
+            </Grid>
+          </DataTemplate>
+        </ListBox.ItemTemplate>
+        <ListBox.Styles>
+          <Style Selector="ListBoxItem">
+            <Setter Property="Padding" Value="0" />
+            <Setter Property="Margin" Value="4" />
+            <Setter Property="CornerRadius" Value="12" />
+            <Setter Property="Background" Value="{DynamicResource FerryCardBg}" />
+            <Setter Property="BorderBrush" Value="{DynamicResource FerryCardBorder}" />
+            <Setter Property="BorderThickness" Value="1" />
+          </Style>
+          <Style Selector="ListBoxItem:selected /template/ ContentPresenter#PART_ContentPresenter">
+            <Setter Property="Background" Value="{DynamicResource FerryHintBg}" />
+            <Setter Property="BorderBrush" Value="{DynamicResource FerrySelectedBorder}" />
+            <Setter Property="BorderThickness" Value="2" />
+          </Style>
+          <Style Selector="ListBoxItem:selected Border#Check">
+            <Setter Property="IsVisible" Value="True" />
+          </Style>
+          <Style Selector="ListBoxItem:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+            <Setter Property="Background" Value="{DynamicResource FerryCardHoverBg}" />
+          </Style>
+        </ListBox.Styles>
+      </ListBox>
+      <StackPanel IsVisible="{Binding !HasDevices}" VerticalAlignment="Center" HorizontalAlignment="Center" Spacing="6" MaxWidth="360">
+        <TextBlock Text="Looking for nearby devices…" FontWeight="SemiBold" HorizontalAlignment="Center" />
+        <TextBlock Classes="subtle" TextWrapping="Wrap" TextAlignment="Center"
+                   Text="Open Ferry on your phone or Mac on the same Wi-Fi or hotspot." />
+        <TextBlock Classes="caption" TextWrapping="Wrap" TextAlignment="Center" IsVisible="{Binding ShowNoPeerHint}"
+                   Text="Make sure the other device has Ferry open and is on the same Wi-Fi or hotspot." />
+      </StackPanel>
+    </Panel>
+
+    <Grid Grid.Row="3" ColumnDefinitions="Auto,*,Auto" Margin="0,12,0,0">
+      <Button Click="OnAddDevice">
+        <StackPanel Orientation="Horizontal" Spacing="6">
+          <PathIcon Data="{StaticResource IconPlus}" Width="13" Height="13" />
+          <TextBlock Text="Add by IP…" />
+        </StackPanel>
+      </Button>
+      <StackPanel Grid.Column="2" Orientation="Horizontal" Spacing="8">
+        <Button Content="Cancel" Click="OnCancel" IsCancel="True" MinWidth="84" HorizontalContentAlignment="Center" />
+        <Button x:Name="SendButton" Classes="accent" Content="Send" Click="OnSend" IsDefault="True" IsEnabled="False"
+                MinWidth="96" HorizontalContentAlignment="Center" />
+      </StackPanel>
+    </Grid>
+  </Grid>
+</Window>

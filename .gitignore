@@ -1,0 +1,25 @@
+.DS_Store
+__pycache__/
+*.pyc
+# build outputs (per-platform .gitignore files cover more)
+mac/.build/
+mac/build/
+android/.gradle/
+android/.kotlin/
+android/build/
+android/app/build/
+android/local.properties
+windows/**/bin/
+windows/**/obj/
+windows/dist/
+windows/.build/
+website/_preview/
+node_modules/
+# release binaries live on GitHub Releases, never in git
+*.dmg
+*.apk
+*.exe
+*.zip
+*.aab
+*.jks
+*.keystore

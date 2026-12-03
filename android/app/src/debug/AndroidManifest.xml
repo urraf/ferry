@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <application>
+        <!-- Debug builds only: test hook that pre-trusts a sender id (see DebugReceiver.kt). -->
+        <receiver
+            android:name=".DebugReceiver"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="app.ferry.android.DEBUG_TRUST" />
+                <action android:name="app.ferry.android.DEBUG_UNTRUST" />
+                <action android:name="app.ferry.android.DEBUG_AUTO_ACCEPT" />
+            </intent-filter>
+        </receiver>
+    </application>
+</manifest>

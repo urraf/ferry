@@ -1,0 +1,183 @@
+<Application xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             x:Class="Ferry.App.App"
+             Name="Ferry"
+             RequestedThemeVariant="Default">
+  <Application.Resources>
+    <ResourceDictionary>
+      <ResourceDictionary.ThemeDictionaries>
+        <ResourceDictionary x:Key="Light">
+          <SolidColorBrush x:Key="FerryWindowBg" Color="#F3F4F8" />
+          <SolidColorBrush x:Key="FerryHeaderBg" Color="#FFFFFF" />
+          <SolidColorBrush x:Key="FerryCardBg" Color="#FFFFFF" />
+          <SolidColorBrush x:Key="FerryCardHoverBg" Color="#F7F9FF" />
+          <SolidColorBrush x:Key="FerryCardBorder" Color="#E1E4EC" />
+          <SolidColorBrush x:Key="FerrySelectedBorder" Color="#3878FF" />
+          <SolidColorBrush x:Key="FerrySubtleText" Color="#5F6676" />
+          <SolidColorBrush x:Key="FerryDivider" Color="#E4E6EE" />
+          <SolidColorBrush x:Key="FerryBannerBg" Color="#FFF4E5" />
+          <SolidColorBrush x:Key="FerryBannerBorder" Color="#F5C27A" />
+          <SolidColorBrush x:Key="FerryBannerText" Color="#5C3B00" />
+          <SolidColorBrush x:Key="FerryHintBg" Color="#EAF1FF" />
+          <SolidColorBrush x:Key="FerryHintText" Color="#1F3A75" />
+          <SolidColorBrush x:Key="FerryPopupBg" Color="#FFFFFF" />
+          <SolidColorBrush x:Key="FerryPopupBorder" Color="#D3D7E2" />
+          <SolidColorBrush x:Key="FerrySuccess" Color="#13834A" />
+          <SolidColorBrush x:Key="FerryDanger" Color="#C42B1C" />
+          <SolidColorBrush x:Key="FerryStepBg" Color="#E8EEFF" />
+          <!-- Windows 11-style neutral buttons (Fluent's default is a heavy grey) -->
+          <SolidColorBrush x:Key="ButtonBackground" Color="#FBFBFC" />
+          <SolidColorBrush x:Key="ButtonBackgroundPointerOver" Color="#F2F3F6" />
+          <SolidColorBrush x:Key="ButtonBackgroundPressed" Color="#E9EBF0" />
+          <SolidColorBrush x:Key="ButtonBorderBrush" Color="#D5D8E0" />
+          <SolidColorBrush x:Key="ButtonBorderBrushPointerOver" Color="#C9CDD7" />
+          <SolidColorBrush x:Key="ButtonBorderBrushPressed" Color="#C9CDD7" />
+          <SolidColorBrush x:Key="SplitButtonBackground" Color="#FBFBFC" />
+          <SolidColorBrush x:Key="SplitButtonBorderBrush" Color="#D5D8E0" />
+        </ResourceDictionary>
+        <ResourceDictionary x:Key="Dark">
+          <SolidColorBrush x:Key="FerryWindowBg" Color="#1C1D22" />
+          <SolidColorBrush x:Key="FerryHeaderBg" Color="#24262C" />
+          <SolidColorBrush x:Key="FerryCardBg" Color="#2A2C33" />
+          <SolidColorBrush x:Key="FerryCardHoverBg" Color="#30333B" />
+          <SolidColorBrush x:Key="FerryCardBorder" Color="#3A3D46" />
+          <SolidColorBrush x:Key="FerrySelectedBorder" Color="#6B9BFF" />
+          <SolidColorBrush x:Key="FerrySubtleText" Color="#A6ACB9" />
+          <SolidColorBrush x:Key="FerryDivider" Color="#353842" />
+          <SolidColorBrush x:Key="FerryBannerBg" Color="#3A2E16" />
+          <SolidColorBrush x:Key="FerryBannerBorder" Color="#7A5A1E" />
+          <SolidColorBrush x:Key="FerryBannerText" Color="#FFE2B0" />
+          <SolidColorBrush x:Key="FerryHintBg" Color="#1E2A44" />
+          <SolidColorBrush x:Key="FerryHintText" Color="#C9D8FF" />
+          <SolidColorBrush x:Key="FerryPopupBg" Color="#2B2D34" />
+          <SolidColorBrush x:Key="FerryPopupBorder" Color="#444853" />
+          <SolidColorBrush x:Key="FerrySuccess" Color="#4CC38A" />
+          <SolidColorBrush x:Key="FerryDanger" Color="#FF8A7A" />
+          <SolidColorBrush x:Key="FerryStepBg" Color="#2B3552" />
+          <SolidColorBrush x:Key="ButtonBackground" Color="#363943" />
+          <SolidColorBrush x:Key="ButtonBackgroundPointerOver" Color="#3F434E" />
+          <SolidColorBrush x:Key="ButtonBackgroundPressed" Color="#30333C" />
+          <SolidColorBrush x:Key="ButtonBorderBrush" Color="#464A55" />
+          <SolidColorBrush x:Key="ButtonBorderBrushPointerOver" Color="#525765" />
+          <SolidColorBrush x:Key="ButtonBorderBrushPressed" Color="#464A55" />
+          <SolidColorBrush x:Key="SplitButtonBackground" Color="#363943" />
+          <SolidColorBrush x:Key="SplitButtonBorderBrush" Color="#464A55" />
+        </ResourceDictionary>
+      </ResourceDictionary.ThemeDictionaries>
+
+      <LinearGradientBrush x:Key="FerryAccentGradient" StartPoint="0%,0%" EndPoint="100%,100%">
+        <GradientStop Offset="0" Color="#2ECCFF" />
+        <GradientStop Offset="0.55" Color="#3878FF" />
+        <GradientStop Offset="1" Color="#7345FA" />
+      </LinearGradientBrush>
+      <SolidColorBrush x:Key="FerryAccent" Color="#3070F0" />
+
+      <!-- 24x24 icon geometries (Material Design icon shapes) -->
+      <StreamGeometry x:Key="IconSend">M2,21L23,12L2,3V10L17,12L2,14V21Z</StreamGeometry>
+      <StreamGeometry x:Key="IconRefresh">M17.65,6.35C16.2,4.9 14.21,4 12,4A8,8 0 0,0 4,12A8,8 0 0,0 12,20C15.73,20 18.84,17.45 19.73,14H17.65C16.83,16.33 14.61,18 12,18A6,6 0 0,1 6,12A6,6 0 0,1 12,6C13.66,6 15.14,6.69 16.22,7.78L13,11H20V4L17.65,6.35Z</StreamGeometry>
+      <StreamGeometry x:Key="IconPlus">M19,13H13V19H11V13H5V11H11V5H13V11H19V13Z</StreamGeometry>
+      <StreamGeometry x:Key="IconSettings">M12,15.5A3.5,3.5 0 0,1 8.5,12A3.5,3.5 0 0,1 12,8.5A3.5,3.5 0 0,1 15.5,12A3.5,3.5 0 0,1 12,15.5M19.43,12.97C19.47,12.65 19.5,12.33 19.5,12C19.5,11.67 19.47,11.34 19.43,11L21.54,9.37C21.73,9.22 21.78,8.95 21.66,8.73L19.66,5.27C19.54,5.05 19.27,4.96 19.05,5.05L16.56,6.05C16.04,5.66 15.5,5.32 14.87,5.07L14.5,2.42C14.46,2.18 14.25,2 14,2H10C9.75,2 9.54,2.18 9.5,2.42L9.13,5.07C8.5,5.32 7.96,5.66 7.44,6.05L4.95,5.05C4.73,4.96 4.46,5.05 4.34,5.27L2.34,8.73C2.21,8.95 2.27,9.22 2.46,9.37L4.57,11C4.53,11.34 4.5,11.67 4.5,12C4.5,12.33 4.53,12.65 4.57,12.97L2.46,14.63C2.27,14.78 2.21,15.05 2.34,15.27L4.34,18.73C4.46,18.95 4.73,19.03 4.95,18.95L7.44,17.94C7.96,18.34 8.5,18.68 9.13,18.93L9.5,21.58C9.54,21.82 9.75,22 10,22H14C14.25,22 14.46,21.82 14.5,21.58L14.87,18.93C15.5,18.67 16.04,18.34 16.56,17.94L19.05,18.95C19.27,19.03 19.54,18.95 19.66,18.73L21.66,15.27C21.78,15.05 21.73,14.78 21.54,14.63L19.43,12.97Z</StreamGeometry>
+      <StreamGeometry x:Key="IconHelp">M11,18H13V16H11V18M12,2A10,10 0 0,0 2,12A10,10 0 0,0 12,22A10,10 0 0,0 22,12A10,10 0 0,0 12,2M12,20C7.59,20 4,16.41 4,12C4,7.59 7.59,4 12,4C16.41,4 20,7.59 20,12C20,16.41 16.41,20 12,20M12,6A4,4 0 0,0 8,10H10A2,2 0 0,1 12,8A2,2 0 0,1 14,10C14,12 11,11.75 11,15H13C13,12.75 16,12.5 16,10A4,4 0 0,0 12,6Z</StreamGeometry>
+      <StreamGeometry x:Key="IconClose">M19,6.41L17.59,5L12,10.59L6.41,5L5,6.41L10.59,12L5,17.59L6.41,19L12,13.41L17.59,19L19,17.59L13.41,12L19,6.41Z</StreamGeometry>
+      <StreamGeometry x:Key="IconFolder">M10,4H4C2.89,4 2,4.89 2,6V18A2,2 0 0,0 4,20H20A2,2 0 0,0 22,18V8C22,6.89 21.1,6 20,6H12L10,4Z</StreamGeometry>
+      <StreamGeometry x:Key="IconWarning">M13,14H11V10H13M13,18H11V16H13M1,21H23L12,2L1,21Z</StreamGeometry>
+      <StreamGeometry x:Key="IconCheck">M21,7L9,19L3.5,13.5L4.91,12.09L9,16.17L19.59,5.59L21,7Z</StreamGeometry>
+      <StreamGeometry x:Key="IconPlay">M8,5.14V19.14L19,12.14L8,5.14Z</StreamGeometry>
+      <StreamGeometry x:Key="IconText">M20,2H4A2,2 0 0,0 2,4V22L6,18H20A2,2 0 0,0 22,16V4A2,2 0 0,0 20,2M6,9H18V11H6M14,14H6V12H14M18,8H6V6H18</StreamGeometry>
+      <StreamGeometry x:Key="IconFile">M14,2H6A2,2 0 0,0 4,4V20A2,2 0 0,0 6,22H18A2,2 0 0,0 20,20V8L14,2M18,20H6V4H13V9H18V20Z</StreamGeometry>
+      <StreamGeometry x:Key="IconDownload">M5,20H19V18H5M19,9H15V3H9V9H5L12,16L19,9Z</StreamGeometry>
+      <StreamGeometry x:Key="IconUpload">M9,16V10H5L12,3L19,10H15V16H9M5,20V18H19V20H5Z</StreamGeometry>
+      <StreamGeometry x:Key="IconWifi">M12,21L15.6,16.2C14.6,15.45 13.35,15 12,15C10.65,15 9.4,15.45 8.4,16.2L12,21M12,3C7.95,3 4.21,4.34 1.2,6.6L3,9C5.5,7.12 8.62,6 12,6C15.38,6 18.5,7.12 21,9L22.8,6.6C19.79,4.34 16.05,3 12,3M12,9C9.3,9 6.81,9.89 4.8,11.4L6.6,13.8C8.1,12.67 9.97,12 12,12C14.03,12 15.9,12.67 17.4,13.8L19.2,11.4C17.19,9.89 14.7,9 12,9Z</StreamGeometry>
+      <StreamGeometry x:Key="IconHotspot">M12,11A1,1 0 0,1 13,12A1,1 0 0,1 12,13A1,1 0 0,1 11,12A1,1 0 0,1 12,11M7.07,15.24C5.97,14.15 5.29,12.65 5.29,11C5.29,9.35 5.97,7.85 7.07,6.76L8.48,8.17C7.76,8.89 7.31,9.89 7.31,11C7.31,12.11 7.76,13.11 8.48,13.83L7.07,15.24M16.93,15.24L15.52,13.83C16.24,13.11 16.69,12.11 16.69,11C16.69,9.89 16.24,8.89 15.52,8.17L16.93,6.76C18.03,7.85 18.71,9.35 18.71,11C18.71,12.65 18.03,14.15 16.93,15.24M4.24,18.07C2.42,16.26 1.29,13.76 1.29,11C1.29,8.24 2.42,5.74 4.24,3.93L5.65,5.34C4.19,6.79 3.29,8.79 3.29,11C3.29,13.21 4.19,15.21 5.65,16.66L4.24,18.07M19.76,18.07L18.35,16.66C19.81,15.21 20.71,13.21 20.71,11C20.71,8.79 19.81,6.79 18.35,5.34L19.76,3.93C21.58,5.74 22.71,8.24 22.71,11C22.71,13.76 21.58,16.26 19.76,18.07Z</StreamGeometry>
+      <StreamGeometry x:Key="IconMore">M16,12A2,2 0 0,1 18,10A2,2 0 0,1 20,12A2,2 0 0,1 18,14A2,2 0 0,1 16,12M10,12A2,2 0 0,1 12,10A2,2 0 0,1 14,12A2,2 0 0,1 12,14A2,2 0 0,1 10,12M4,12A2,2 0 0,1 6,10A2,2 0 0,1 8,12A2,2 0 0,1 6,14A2,2 0 0,1 4,12Z</StreamGeometry>
+      <StreamGeometry x:Key="IconChevronDown">M7.41,8.58L12,13.17L16.59,8.58L18,10L12,16L6,10L7.41,8.58Z</StreamGeometry>
+      <!-- platforms -->
+      <StreamGeometry x:Key="PlatformMac">M4,6H20V16H4M20,18A2,2 0 0,0 22,16V6C22,4.89 21.1,4 20,4H4C2.89,4 2,4.89 2,6V16A2,2 0 0,0 4,18H0V20H24V18H20Z</StreamGeometry>
+      <StreamGeometry x:Key="PlatformAndroid">M17,19H7V5H17M17,1H7C5.89,1 5,1.89 5,3V21A2,2 0 0,0 7,23H17A2,2 0 0,0 19,21V3C19,1.89 18.1,1 17,1Z</StreamGeometry>
+      <StreamGeometry x:Key="PlatformWindows">M3,12V6.75L9,5.43V11.91L3,12M20,3V11.75L10,11.9V5.21L20,3M3,13L9,13.09V19.9L3,18.75V13M20,13.25V22L10,20.09V13.1L20,13.25Z</StreamGeometry>
+      <StreamGeometry x:Key="PlatformCli">M20,19V7H4V19H20M20,3A2,2 0 0,1 22,5V19A2,2 0 0,1 20,21H4A2,2 0 0,1 2,19V5C2,3.89 2.9,3 4,3H20M13,17V15H18V17H13M9.58,13L5.57,9H8.4L11.7,12.3C12.09,12.69 12.09,13.33 11.7,13.72L8.42,17H5.59L9.58,13Z</StreamGeometry>
+      <StreamGeometry x:Key="PlatformUnknown">M21,16H3V4H21M21,2H3C1.89,2 1,2.89 1,4V16A2,2 0 0,0 3,18H10V20H8V22H16V20H14V18H21A2,2 0 0,0 23,16V4C23,2.89 22.1,2 21,2Z</StreamGeometry>
+    </ResourceDictionary>
+  </Application.Resources>
+
+  <Application.Styles>
+    <FluentTheme />
+    <Style Selector="Window">
+      <Setter Property="Background" Value="{DynamicResource FerryWindowBg}" />
+    </Style>
+    <Style Selector="TextBlock.subtle">
+      <Setter Property="Foreground" Value="{DynamicResource FerrySubtleText}" />
+    </Style>
+    <Style Selector="TextBlock.caption">
+      <Setter Property="FontSize" Value="12" />
+      <Setter Property="Foreground" Value="{DynamicResource FerrySubtleText}" />
+    </Style>
+    <Style Selector="TextBlock.section">
+      <Setter Property="FontSize" Value="13" />
+      <Setter Property="FontWeight" Value="SemiBold" />
+      <Setter Property="Foreground" Value="{DynamicResource FerrySubtleText}" />
+    </Style>
+    <Style Selector="TextBlock.title">
+      <Setter Property="FontSize" Value="20" />
+      <Setter Property="FontWeight" Value="SemiBold" />
+    </Style>
+    <Style Selector="Border.card">
+      <Setter Property="Background" Value="{DynamicResource FerryCardBg}" />
+      <Setter Property="BorderBrush" Value="{DynamicResource FerryCardBorder}" />
+      <Setter Property="BorderThickness" Value="1" />
+      <Setter Property="CornerRadius" Value="10" />
+    </Style>
+    <Style Selector="Button.accent">
+      <Setter Property="Background" Value="{DynamicResource FerryAccent}" />
+      <Setter Property="Foreground" Value="White" />
+      <Setter Property="BorderBrush" Value="#2A5FCC" />
+    </Style>
+    <Style Selector="Button.accent:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+      <Setter Property="Background" Value="#2560D8" />
+      <Setter Property="Foreground" Value="White" />
+    </Style>
+    <Style Selector="Button.accent:pressed /template/ ContentPresenter#PART_ContentPresenter">
+      <Setter Property="Background" Value="#1D4FB8" />
+      <Setter Property="Foreground" Value="White" />
+    </Style>
+    <Style Selector="Button.accent:disabled /template/ ContentPresenter#PART_ContentPresenter">
+      <Setter Property="Background" Value="#8FA9DD" />
+      <Setter Property="Foreground" Value="#EEF2FA" />
+    </Style>
+    <!-- SplitButton isn't a Button: colour its two inner buttons. -->
+    <Style Selector="SplitButton.accent /template/ Button /template/ ContentPresenter">
+      <Setter Property="Background" Value="{DynamicResource FerryAccent}" />
+      <Setter Property="Foreground" Value="White" />
+      <Setter Property="BorderBrush" Value="#2A5FCC" />
+    </Style>
+    <Style Selector="SplitButton.accent /template/ Button:pointerover /template/ ContentPresenter">
+      <Setter Property="Background" Value="#2560D8" />
+      <Setter Property="Foreground" Value="White" />
+    </Style>
+    <Style Selector="SplitButton.accent /template/ Button:pressed /template/ ContentPresenter">
+      <Setter Property="Background" Value="#1D4FB8" />
+      <Setter Property="Foreground" Value="White" />
+    </Style>
+    <Style Selector="Button.link">
+      <Setter Property="Background" Value="Transparent" />
+      <Setter Property="BorderThickness" Value="0" />
+      <Setter Property="Padding" Value="0" />
+      <Setter Property="Foreground" Value="{DynamicResource FerryAccent}" />
+      <Setter Property="Cursor" Value="Hand" />
+    </Style>
+    <Style Selector="Button.link:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+      <Setter Property="Background" Value="Transparent" />
+      <Setter Property="Foreground" Value="#1D4FB8" />
+    </Style>
+    <Style Selector="Button.icon">
+      <Setter Property="Background" Value="Transparent" />
+      <Setter Property="BorderThickness" Value="0" />
+      <Setter Property="Padding" Value="6" />
+      <Setter Property="CornerRadius" Value="6" />
+    </Style>
+    <Style Selector="PathIcon">
+      <Setter Property="Width" Value="16" />
+      <Setter Property="Height" Value="16" />
+    </Style>
+  </Application.Styles>
+</Application>
