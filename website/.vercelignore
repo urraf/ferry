@@ -2,3 +2,5 @@ _preview
 scripts
 *.md
 .DS_Store
+.env.local
+.vercel

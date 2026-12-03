@@ -5,3 +5,10 @@ local.properties
 .idea/
 *.iml
 .kotlin/
+# Play signing / publishing secrets live in ~/.ferry-signing, never in the repo
+*.jks
+*.keystore
+signing.properties
+*service-account*.json
+*.aab
+*.apks
